@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JAZA TABA: Fill the gap</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--a:#ffb000;--i:#061f29;--t:#00a6a6;--c:#ff4f6d;--p:#fff6e0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--i);color:var(--p);font:500 1.15rem/1.5 'Space Grotesk',sans-serif;overflow-x:hidden}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.95;text-transform:uppercase}
+.hero{height:100vh;height:100svh;min-height:560px;background:var(--a);color:var(--i);position:relative;display:grid;place-content:center;text-align:center;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.hero>div{position:relative;pointer-events:none;padding:16px}
+h1{font-size:min(24vw,30vh);text-shadow:.04em .04em 0 var(--c),.08em .08em 0 var(--p)}
+h1 span{display:inline-block;transition:transform .2s;pointer-events:auto}
+h1 span:hover{transform:translateY(-.1em) rotate(-9deg) scale(1.15)}
+.hero p{font-weight:700;font-size:clamp(1.2rem,3vw,2rem);background:var(--i);color:var(--p);display:inline-block;padding:6px 16px;rotate:-2deg}
+button,.btn{pointer-events:auto;font:400 1.5rem Anton,sans-serif;text-transform:uppercase;background:var(--c);color:var(--i);border:4px solid var(--i);box-shadow:7px 7px 0 var(--i);padding:12px 24px;margin:18px 8px 0;cursor:pointer;text-decoration:none;display:inline-block}
+button:active,.btn:active{translate:7px 7px;box-shadow:none}
+:focus-visible{outline:4px dashed var(--p);outline-offset:4px}
+.tape{white-space:nowrap;overflow:hidden;background:var(--c);color:var(--i);font-size:2.4rem;padding:10px 0;rotate:-3deg;width:110%;margin-left:-5%;position:relative;z-index:2}
+.tape.two{background:var(--t);rotate:2deg;margin-top:-24px}
+.tape div{display:inline-block;animation:run 18s linear infinite}
+.two div{animation-direction:reverse}
+@keyframes run{to{transform:translateX(-50%)}}
+.num{min-height:60vh;display:grid;place-content:center;text-align:center;overflow:hidden}
+.num b{display:block;font:400 min(40vw,60vh)/1 Anton,sans-serif;color:var(--a);transform:scale(var(--s,1)) rotate(var(--r,0deg))}
+.num span{font-size:2rem}
+.panel{position:sticky;top:0;min-height:100vh;min-height:100svh;display:grid;place-content:center;text-align:center;padding:24px;color:var(--i);border-top:6px solid var(--i)}
+.panel h2{font-size:clamp(4rem,16vw,13rem)}
+.panel p{max-width:28em;margin:20px auto 0;font-size:1.4rem}
+.end{position:relative;background:var(--i);text-align:center;padding:90px 20px}
+.end h2{font-size:clamp(3.5rem,14vw,11rem);color:var(--a)}
+.end a:not(.btn){color:var(--p)}
+.quake{animation:quake .5s}
+@keyframes quake{20%{translate:-14px 6px}40%{translate:12px -8px}60%{translate:-8px -4px}80%{translate:6px 4px}}
+.calm *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.calm .num b{transform:none}
+</style>
+</head>
+<body>
+<header class="hero">
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div>
+    <h1 aria-label="Jaza Taba"><span>J</span><span>A</span><span>Z</span><span>A</span><br><span>T</span><span>A</span><span>B</span><span>A</span></h1>
+    <p>Fill the gap. Be the change.</p><br>
+    <button id="boom">Start a bookquake</button>
+    <button id="calm" style="background:var(--p)" aria-pressed="false">Calm mode</button>
+  </div>
+</header>
+
+<div class="tape big" aria-hidden="true"><div id="t1">Give a book ★ Grow a mind ★ </div></div>
+<div class="tape two big" aria-hidden="true"><div id="t2">Youth lead today ★ Not tomorrow ★ </div></div>
+
+<section class="num"><b>1,247</b><span>books collected</span></section>
+<section class="num"><b>456</b><span>families served</span></section>
+<section class="num"><b>89</b><span>youth leaders</span></section>
+
+<main>
+  <section class="panel" style="background:var(--a)"><h2>Got books?</h2><p>Your dusty shelf is someone’s first library. Drop books off or host a drive.</p><div><a class="btn" href="mailto:hello@jazataba.org?subject=Donate%20books">Donate them</a></div></section>
+  <section class="panel" style="background:var(--t)"><h2>Got time?</h2><p>Sort, deliver, post, mentor. You don’t wait to lead here.</p><div><a class="btn" href="mailto:hello@jazataba.org?subject=Volunteer">Volunteer</a></div></section>
+  <section class="panel" style="background:var(--c)"><h2>Got reach?</h2><p>Schools, companies and funders: help us fill entire shelves.</p><div><a class="btn" style="background:var(--a)" href="mailto:hello@jazataba.org?subject=Partner">Partner up</a></div></section>
+</main>
+
+<footer class="end">
+  <h2>Don’t just scroll.</h2>
+  <a class="btn" style="border-color:var(--p);box-shadow:7px 7px 0 var(--t)" href="mailto:hello@jazataba.org">Join the movement</a>
+  <p style="margin-top:40px">Mwiki Road, Kasarani, Nairobi · <a href="mailto:hello@jazataba.org">hello@jazataba.org</a></p>
+</footer>
+
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),root=document.documentElement;
+const R=Math.random,cols=['#061f29','#00a6a6','#ff4f6d','#fff6e0','#1a5f7a'],words=['READ','DREAM','LEAD','SHARE','LEARN'];
+let W,H,books=[],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function size(){
+  W=c.clientWidth;H=c.clientHeight;
+  const d=Math.min(devicePixelRatio,2);c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  const n=Math.min(110,Math.round(W/11));
+  books=Array.from({length:n},(_,i)=>{
+    const floor=H-12-R()*H*.16;
+    return{x:R()*W,y:calm?floor:-R()*H*1.5,vx:0,vy:0,r:calm?(R()-.5)*.3:R()*6,vr:(R()-.5)*.1,w:60+R()*50,h:18+R()*12,col:cols[i%5],word:words[i%5],floor};
+  });
+}
+function draw(){
+  x.clearRect(0,0,W,H);
+  for(const b of books){
+    if(!calm){
+      b.vy+=.35;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr;b.vx*=.99;
+      if(b.y>b.floor){b.y=b.floor;b.vy*=-.3;b.vx*=.8;b.vr=0;b.r+=(Math.round(b.r/Math.PI)*Math.PI-b.r)*.2;}
+      if(b.x<0||b.x>W){b.x=Math.max(0,Math.min(W,b.x));b.vx*=-.8;}
+    }
+    x.save();x.translate(b.x,b.y);x.rotate(b.r);
+    x.fillStyle=b.col;x.fillRect(-b.w/2,-b.h/2,b.w,b.h);
+    x.strokeStyle='#061f29';x.lineWidth=2;x.strokeRect(-b.w/2,-b.h/2,b.w,b.h);
+    x.fillStyle=b.col==='#fff6e0'?'#061f29':'#fff6e0';
+    x.font='700 11px sans-serif';x.textAlign='center';x.fillText(b.word,0,4);
+    x.restore();
+  }
+  requestAnimationFrame(draw);
+}
+c.addEventListener('pointermove',e=>{
+  if(calm)return;
+  const r=c.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+  for(const b of books){
+    const dx=b.x-px,dy=b.y-py,d=Math.hypot(dx,dy);
+    if(d<100){b.vx+=dx/(d||1)*4;b.vy=-7-R()*4;b.vr=(R()-.5)*.4;}
+  }
+});
+document.getElementById('boom').onclick=()=>{
+  if(calm)setCalm(false);
+  for(const b of books){b.vx=(R()-.5)*30;b.vy=-10-R()*18;b.vr=(R()-.5)*.6;}
+  const h=document.querySelector('.hero');h.classList.remove('quake');void h.offsetWidth;h.classList.add('quake');
+};
+function setCalm(v){
+  calm=v;root.classList.toggle('calm',v);
+  const b=document.getElementById('calm');b.setAttribute('aria-pressed',v);b.textContent=v?'Wake it up':'Calm mode';
+}
+function zoom(){
+  document.querySelectorAll('.num b').forEach((b,i)=>{
+    const r=b.parentNode.getBoundingClientRect();
+    const d=Math.min(1,Math.abs(r.top+r.height/2-innerHeight/2)/innerHeight);
+    b.style.setProperty('--s',1.15-d*.7);
+    b.style.setProperty('--r',(i%2?1:-1)*d*18+'deg');
+  });
+}
+document.getElementById('calm').onclick=()=>setCalm(!calm);
+for(const id of['t1','t2']){const e=document.getElementById(id);e.textContent=e.textContent.repeat(12);}
+let lastW=innerWidth;
+addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;size();}});
+addEventListener('scroll',zoom,{passive:true});
+size();setCalm(calm);zoom();draw();
+</script>
+</body>
+</html>
